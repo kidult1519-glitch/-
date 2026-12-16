@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아트웨이브 부산 | 부산 시민을 위한 문화 예술 가이드</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome 아이콘 로드 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            cream: '#FFFDF9',
+                            sky: '#E0F2FE',
+                            skyDeep: '#0284C7',
+                            mint: '#DCFCE7',
+                            mintDeep: '#059669',
+                            peach: '#FFE4E6',
+                            peachDeep: '#E11D48',
+                            lavender: '#F3E8FF',
+                            lavenderDeep: '#7C3AED',
+                            butter: '#FEF3C7',
+                            butterDeep: '#D97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#FFFDF9] text-slate-700 font-sans antialiased selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- 상단 네비게이션 바 (밝은 파스텔 반투명 스타일) -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-md border-b border-sky-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- 로고 -->
+                <a href="#hero" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-400 via-teal-300 to-rose-300 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-masks-theater text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="block text-lg md:text-xl font-black tracking-tight text-slate-800 leading-none">아트웨이브 부산</span>
+                        <span class="block text-[11px] font-semibold text-sky-600 tracking-wider mt-0.5">ARTWAVE BUSAN</span>
+                    </div>
+                </a>
+
+                <!-- 데스크톱 메뉴 -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#performances" class="text-sm font-semibold text-slate-600 hover:text-sky-600 transition-colors">공연 안내</a>
+                    <a href="#booking" class="text-sm font-semibold text-slate-600 hover:text-sky-600 transition-colors">공연 예매</a>
+                    <a href="#reviews" class="px-4 py-2 rounded-full bg-sky-100 text-sky-700 text-sm font-bold hover:bg-sky-200 transition-colors">관람 후기</a>
+                </nav>
+
+                <!-- 모바일 햄버거 버튼 -->
+                <button id="mobile-menu-btn" aria-label="메뉴 열기" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-sky-50 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-sky-100 px-4 pt-2 pb-6 space-y-1.5 shadow-md">
+            <a href="#performances" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700">1. 예술 공연 안내</a>
+            <a href="#booking" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700">2. 예술 공연 예매</a>
+            <a href="#reviews" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-bold text-sky-700 bg-sky-50">3. 이전 공연 후기</a>
+        </div>
+    </header>
+
+    <!-- 1. 첫 화면 (Hero Section - 화사한 파스텔 스카이 & 피치 그라데이션) -->
+    <section id="hero" class="relative pt-24 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-gradient-to-br from-sky-50 via-[#FFFDF9] to-rose-50">
+        <!-- 파스텔 장식 도형 -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sky-200/40 blur-3xl"></div>
+            <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-rose-200/35 blur-3xl"></div>
+            <div class="absolute bottom-0 right-1/3 w-72 h-72 rounded-full bg-teal-200/30 blur-3xl"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- 왼쪽 텍스트 영역 -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white border border-sky-200 text-sky-700 text-xs sm:text-sm font-bold shadow-2xs mb-6">
+                        <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+                        <span>부산 시민을 위한 공식 문화예술 가이드</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-slate-800 mb-6">
+                        부산의 모든 예술 물결이 모이는 곳,<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-teal-500 to-rose-400">아트웨이브 부산</span>
+                    </h1>
+                    <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        부산문화회관, 영화의전당, 금정문화회관 등 부산 전역에서 펼쳐지는 클래식, 연극, 국악, 무용 공연 소식을 한눈에 확인하고 간편하게 예매하세요.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#performances" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-base shadow-md shadow-sky-200 transition-all flex items-center justify-center space-x-2">
+                            <span>이달의 공연 둘러보기</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#booking" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-rose-50 border border-rose-200 text-rose-600 font-bold text-base shadow-xs transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-ticket text-rose-400"></i>
+                            <span>바로 공연 예매하기</span>
+                        </a>
+                    </div>
+
+                    <!-- 요약 지표 -->
+                    <div class="grid grid-cols-3 gap-4 mt-10 max-w-lg mx-auto lg:mx-0 pt-8 border-t border-sky-100">
+                        <div class="text-center lg:text-left">
+                            <p class="text-2xl sm:text-3xl font-black text-slate-800">24<span class="text-sky-500 text-lg">+</span></p>
+                            <p class="text-xs text-slate-500 mt-0.5">이달의 예정 공연</p>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <p class="text-2xl sm:text-3xl font-black text-slate-800">30<span class="text-rose-400 text-lg">%</span></p>
+                            <p class="text-xs text-slate-500 mt-0.5">부산 시민 할인</p>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <p class="text-2xl sm:text-3xl font-black text-slate-800">4.9<span class="text-teal-500 text-lg">/5</span></p>
+                            <p class="text-xs text-slate-500 mt-0.5">시민 관람 만족도</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 오른쪽 추천 공연 하이라이트 카드 -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/90 backdrop-blur-md border border-sky-100 rounded-3xl p-5 sm:p-6 shadow-xl shadow-sky-100/60">
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] mb-5 bg-sky-50">
+                            <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/E0F2FE/0284C7?text=Busan+Symphony+Gala'"
+                                 alt="부산 시립 교향악단 정기연주회" 
+                                 class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 px-3.5 py-1 rounded-full bg-rose-400 text-white text-xs font-bold shadow-xs">
+                                이달의 추천 기획공연
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-sky-600 font-bold mb-2">
+                            <span><i class="fa-regular fa-calendar mr-1.5"></i>2026. 12. 24 (목) 19:30</span>
+                            <span><i class="fa-solid fa-location-dot mr-1"></i>부산문화회관 대극장</span>
+                        </div>
+                        <h2 class="text-xl font-black text-slate-800 mb-2">송년 특별 갈라: 바다의 교향곡</h2>
+                        <p class="text-sm text-slate-500 line-clamp-2 mb-5 leading-relaxed">
+                            부산시립교향악단과 세계적인 소프라노가 함께하는 연말 특별 무대. 한 해의 끝자락을 아름다운 선율로 채워보세요.
+                        </p>
+                        <button onclick="selectPerformanceForBooking('송년 특별 갈라: 바다의 교향곡')" class="w-full py-3.5 rounded-2xl bg-sky-100 hover:bg-sky-500 text-sky-700 hover:text-white font-bold text-sm transition-colors">
+                            이 공연 바로 예매하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 소개할 것 (1) 예술 공연 안내 섹션 -->
+    <section id="performances" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- 섹션 헤더 -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-700 font-bold text-xs tracking-wider uppercase mb-2">01. Performance Guide</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-800">예술 공연 안내</h2>
+                <p class="text-slate-500 mt-2 text-sm sm:text-base">누가, 어떤 무대를, 언제 선보이는지 상세한 공연 정보를 확인하세요.</p>
+            </div>
+            
+            <!-- 장르 필터 버튼 -->
+            <div class="flex flex-wrap gap-2" id="genre-filters">
+                <button data-genre="all" class="genre-btn active px-4 py-2 rounded-full text-sm font-bold bg-sky-500 text-white shadow-xs transition-all">전체</button>
+                <button data-genre="클래식" class="genre-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-sky-300 hover:text-sky-600 transition-all">클래식</button>
+                <button data-genre="연극/뮤지컬" class="genre-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-rose-300 hover:text-rose-500 transition-all">연극/뮤지컬</button>
+                <button data-genre="무용" class="genre-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-purple-300 hover:text-purple-600 transition-all">무용</button>
+                <button data-genre="국악" class="genre-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-300 hover:text-teal-600 transition-all">국악</button>
+            </div>
+        </div>
+
+        <!-- 공연 목록 그리드 (JS로 동적 렌더링) -->
+        <div id="performance-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- 카드들이 JavaScript를 통해 이곳에 삽입됩니다 -->
+        </div>
+    </section>
+
+    <!-- 3. 소개할 것 (2) 예술 공연 예매 섹션 -->
+    <section id="booking" class="py-16 md:py-24 bg-gradient-to-b from-sky-50/70 via-purple-50/40 to-rose-50/50 border-y border-sky-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-rose-100 text-rose-600 font-bold text-xs tracking-wider uppercase mb-2">02. Ticket Reservation</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-800">예술 공연 간편 예매</h2>
+                <p class="text-slate-500 mt-2 text-sm sm:text-base">공연 예정인 작품 중 희망하는 공연과 좌석 등급을 선택해 즉시 예매하실 수 있습니다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- 예매 폼 영역 -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sky-100">
+                    <form id="booking-form" class="space-y-6">
+                        <!-- 공연 선택 -->
+                        <div>
+                            <label for="book-performance" class="block text-sm font-bold text-slate-700 mb-2">희망 공연 선택 <span class="text-rose-400">*</span></label>
+                            <select id="book-performance" required class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-sky-50/30 focus:ring-2 focus:ring-sky-300 focus:border-sky-400 outline-none text-slate-700 font-medium transition-all">
+                                <!-- JS로 옵션 채움 -->
+                            </select>
+                        </div>
+
+                        <!-- 좌석 등급 & 매수 -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="book-seat" class="block text-sm font-bold text-slate-700 mb-2">좌석 등급 <span class="text-rose-400">*</span></label>
+                                <select id="book-seat" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-sky-50/30 focus:ring-2 focus:ring-sky-300 outline-none text-slate-700 font-medium">
+                                    <option value="R석|50000">R석 (50,000원)</option>
+                                    <option value="S석|35000" selected>S석 (35,000원)</option>
+                                    <option value="A석|20000">A석 (20,000원)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="book-count" class="block text-sm font-bold text-slate-700 mb-2">예매 매수 <span class="text-rose-400">*</span></label>
+                                <div class="flex items-center border border-slate-200 rounded-2xl overflow-hidden bg-sky-50/30">
+                                    <button type="button" id="btn-minus" class="px-4 py-3.5 text-slate-600 hover:bg-sky-100 font-bold transition-colors">-</button>
+                                    <input type="number" id="book-count" value="2" min="1" max="10" readonly class="w-full text-center bg-transparent font-bold text-slate-800 outline-none">
+                                    <button type="button" id="btn-plus" class="px-4 py-3.5 text-slate-600 hover:bg-sky-100 font-bold transition-colors">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 부산 시민 할인 체크박스 -->
+                        <div class="p-4 rounded-2xl bg-teal-50/80 border border-teal-200/80 flex items-center justify-between">
+                            <label for="busan-citizen-discount" class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" id="busan-citizen-discount" checked class="w-5 h-5 rounded text-teal-500 focus:ring-teal-400">
+                                <div>
+                                    <span class="block text-sm font-bold text-teal-900">부산 시민 특별 할인 적용 (30%)</span>
+                                    <span class="block text-xs text-teal-700">현장 티켓 수령 시 신분증 또는 등본 확인</span>
+                                </div>
+                            </label>
+                            <span class="px-3 py-1 rounded-full bg-teal-500 text-white text-xs font-bold">-30%</span>
+                        </div>
+
+                        <!-- 예매자 성함 & 연락처 -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="book-name" class="block text-sm font-bold text-slate-700 mb-2">예매자 성함 <span class="text-rose-400">*</span></label>
+                                <input type="text" id="book-name" required placeholder="예: 김부산" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-sky-300 outline-none">
+                            </div>
+                            <div>
+                                <label for="book-phone" class="block text-sm font-bold text-slate-700 mb-2">연락처 (모바일 티켓 발송) <span class="text-rose-400">*</span></label>
+                                <input type="tel" id="book-phone" required placeholder="010-1234-5678" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-sky-300 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- 결제 요약 및 예매 버튼 -->
+                        <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-semibold text-slate-400 block">최종 결제 예정 금액</span>
+                                <span id="total-price" class="text-2xl sm:text-3xl font-black text-sky-600">49,000원</span>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-400 to-teal-400 hover:from-sky-500 hover:to-teal-500 text-white font-bold text-base shadow-md shadow-sky-200 transition-all">
+                                예매 확정하기
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 오른쪽: 나의 예매 내역 확인 카드 -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-gradient-to-br from-sky-100 via-indigo-50 to-purple-100 text-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-sky-200/70">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-black flex items-center text-slate-800">
+                                <i class="fa-solid fa-ticket text-sky-500 mr-2.5"></i>
+                                나의 실시간 예매 내역
+                            </h3>
+                            <span id="booking-badge" class="px-3 py-1 rounded-full bg-white text-sky-700 text-xs font-bold shadow-2xs">0건</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-5">예매를 완료하시면 아래에 모바일 예매권이 즉시 발급됩니다.</p>
+                        
+                        <div id="my-bookings-list" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                            <!-- 예매 내역이 없을 때 기본 안내 -->
+                            <div class="text-center py-8 px-4 rounded-2xl bg-white/70 border border-white text-slate-500 text-sm">
+                                아직 예매한 공연이 없습니다.<br>왼쪽에서 원하시는 공연을 선택해 예매해 보세요!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 예매 안내 유의사항 -->
+                    <div class="bg-amber-50/70 rounded-3xl p-6 border border-amber-200/70 text-sm text-slate-600 space-y-2">
+                        <h4 class="font-bold text-amber-800 flex items-center">
+                            <i class="fa-solid fa-circle-info text-amber-500 mr-2"></i>공연 관람 및 예매 안내
+                        </h4>
+                        <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm text-slate-600">
+                            <li>공연 시작 30분 전부터 공연장 로비에서 티켓 수령이 가능합니다.</li>
+                            <li>부산 시민 할인은 주민등록상 거주지가 부산광역시인 경우 적용됩니다.</li>
+                            <li>공연 시작 후에는 중간 입장이 제한될 수 있습니다.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 소개할 것 (3) 이전 공연 후기 섹션 -->
+    <section id="reviews" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+                <span class="inline-block px-3.5 py-1 rounded-full bg-purple-100 text-purple-700 font-bold text-xs tracking-wider uppercase mb-2">03. Audience Reviews</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-800">이전 공연 관람 후기</h2>
+                <p class="text-slate-500 mt-2 text-sm sm:text-base">지난 공연을 관람한 부산 시민들의 생생한 감동 후기를 만나보세요.</p>
+            </div>
+            <button onclick="openReviewModal()" class="self-start md:self-auto px-5 py-3 rounded-2xl bg-purple-500 hover:bg-purple-600 text-white font-bold text-sm shadow-sm shadow-purple-200 transition-all flex items-center space-x-2">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span>관람 후기 남기기</span>
+            </button>
+        </div>
+
+        <!-- 후기 카드 그리드 -->
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- JS로 후기 렌더링 -->
+        </div>
+    </section>
+
+    <!-- 푸터 (부드러운 라이트 슬레이트) -->
+    <footer class="bg-slate-50 text-slate-500 py-10 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-masks-theater text-sky-500"></i>
+                <span class="font-bold text-slate-800">아트웨이브 부산</span>
+                <span class="text-slate-300">|</span>
+                <span>부산 시민을 위한 문화예술 안내 포털</span>
+            </div>
+            <p>&copy; 2026 Artwave Busan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 공연 상세 정보 모달 -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-sky-100 transform transition-all">
+            <div class="relative h-56 bg-sky-50">
+                <img id="modal-img" src="" alt="공연 포스터" class="w-full h-full object-cover">
+                <button onclick="closeDetailModal()" aria-label="닫기" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 text-slate-700 hover:bg-white flex items-center justify-center shadow-xs">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span id="modal-genre" class="absolute bottom-4 left-4 px-3.5 py-1 rounded-full bg-sky-500 text-white text-xs font-bold shadow-xs"></span>
+            </div>
+            <div class="p-6 sm:p-8">
+                <h3 id="modal-title" class="text-2xl font-black text-slate-800 mb-3"></h3>
+                <div class="space-y-2 text-sm text-slate-600 mb-5 bg-sky-50/60 p-4 rounded-2xl border border-sky-100">
+                    <p><strong class="text-slate-800 inline-block w-16">출연진</strong> <span id="modal-cast"></span></p>
+                    <p><strong class="text-slate-800 inline-block w-16">공연일시</strong> <span id="modal-date"></span></p>
+                    <p><strong class="text-slate-800 inline-block w-16">공연장소</strong> <span id="modal-venue"></span></p>
+                    <p><strong class="text-slate-800 inline-block w-16">관람연령</strong> <span id="modal-age"></span></p>
+                </div>
+                <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+                <div class="flex gap-3">
+                    <button onclick="closeDetailModal()" class="flex-1 py-3 rounded-2xl border border-slate-200 text-slate-600 font-bold text-sm hover:bg-slate-50">닫기</button>
+                    <button id="modal-book-btn" class="flex-1 py-3 rounded-2xl bg-sky-500 text-white font-bold text-sm hover:bg-sky-600">예매하러 가기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 관람 후기 작성 모달 -->
+    <div id="review-modal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-purple-100">
+            <div class="flex justify-between items-center mb-5">
+                <h3 class="text-xl font-black text-slate-800">관람 후기 작성하기</h3>
+                <button onclick="closeReviewModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form id="review-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">관람한 공연명</label>
+                    <input type="text" id="rev-perf" required placeholder="예: 해운대 가을밤 재즈 페스티벌" class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-purple-300">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">작성자 (부산 구/군)</label>
+                        <input type="text" id="rev-author" required placeholder="예: 수영구 박OO" class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-purple-300">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">별점</label>
+                        <select id="rev-rating" class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm bg-white outline-none">
+                            <option value="5">★★★★★ (5.0)</option>
+                            <option value="4">★★★★☆ (4.0)</option>
+                            <option value="3">★★★☆☆ (3.0)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">관람 후기 내용</label>
+                    <textarea id="rev-content" rows="3" required placeholder="공연의 감동을 다른 부산 시민들과 나누어 주세요." class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-purple-300 resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-purple-500 hover:bg-purple-600 text-white font-bold text-sm transition-colors">
+                    후기 등록하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 커스텀 알림 토스트 메시지 박스 -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div class="bg-slate-800 text-white px-6 py-3.5 rounded-2xl shadow-xl flex items-center space-x-3 border border-slate-700">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-teal-300 text-lg"></i>
+            <span id="toast-msg" class="text-sm font-semibold"></span>
+        </div>
+    </div>
+
+    <!-- JavaScript 애플리케이션 로직 -->
+    <script>
+        // 1. 공연 데이터 (파스텔 배지 컬러 포함)
+        const performancesData = [
+            {
+                id: 1,
+                title: "송년 특별 갈라: 바다의 교향곡",
+                genre: "클래식",
+                badgeClass: "bg-sky-100 text-sky-700 border-sky-200",
+                cast: "부산시립교향악단, 소프라노 조수아, 테너 김민재",
+                date: "2026.12.24 (목) 19:30",
+                venue: "부산문화회관 대극장",
+                age: "8세 이상 관람가",
+                image: "https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/E0F2FE/0284C7?text=Busan+Symphony",
+                summary: "부산의 푸른 파도를 닮은 웅장한 오케스트라 선율과 한국을 대표하는 성악가들이 선사하는 연말 갈라 콘서트입니다."
+            },
+            {
+                id: 2,
+                title: "창작 뮤지컬 <영도다리 연가>",
+                genre: "연극/뮤지컬",
+                badgeClass: "bg-rose-100 text-rose-700 border-rose-200",
+                cast: "극단 부두, 뮤지컬 배우 이서연 외 24명",
+                date: "2026.12.26 (토) 15:00 / 19:00",
+                venue: "영화의전당 하늘연극장",
+                age: "초등학생 이상 관람가",
+                image: "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/FFE4E6/E11D48?text=Yeongdo+Musical",
+                summary: "1950년대 부산 영도다리를 배경으로 피란민들의 애환과 따뜻한 이웃 사랑을 그려낸 부산 대표 창작 뮤지컬입니다."
+            },
+            {
+                id: 3,
+                title: "동래학춤과 함께하는 신년 국악 한마당",
+                genre: "국악",
+                badgeClass: "bg-teal-100 text-teal-700 border-teal-200",
+                cast: "부산시립국악관현악단, 동래학춤보존회",
+                date: "2027.01.09 (토) 17:00",
+                venue: "국립부산국악원 연악당",
+                age: "전체 관람가",
+                image: "https://plus.unsplash.com/premium_photo-1784302905793-a81ef917fe94?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+                fallback: "https://placehold.co/800x500/CCFBF1/0D9488?text=Busan+Traditional+Arts",
+                summary: "부산의 무형문화재 동래학춤의 우아한 몸짓과 신명나는 국악 관현악이 어우러지는 새해맞이 특별 공연입니다."
+            },
+            {
+                id: 4,
+                title: "해운대 실내악 페스티벌: 겨울의 첼로",
+                genre: "클래식",
+                badgeClass: "bg-sky-100 text-sky-700 border-sky-200",
+                cast: "부산챔버소사이어티, 첼리스트 정우성",
+                date: "2027.01.16 (토) 19:30",
+                venue: "해운대문화회관 해운홀",
+                age: "8세 이상 관람가",
+                image: "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/E0F2FE/0284C7?text=Cello+Festival",
+                summary: "깊고 따뜻한 첼로의 선율로 한겨울의 추위를 녹이는 실내악의 정수. 바흐 무반주 첼로 모음곡 전곡을 만납니다."
+            },
+            {
+                id: 5,
+                title: "연극 <광안리 등대지기>",
+                genre: "연극/뮤지컬",
+                badgeClass: "bg-rose-100 text-rose-700 border-rose-200",
+                cast: "부산시립극단, 배우 박철민 특별출연",
+                date: "2027.01.23 (토) 16:00",
+                venue: "금정문화회관 은빛샘홀",
+                age: "12세 이상 관람가",
+                image: "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/FFE4E6/E11D48?text=Gwangalli+Play",
+                summary: "40년간 광안리 앞바다를 지켜온 노인과 젊은 사진작가의 우정을 그린 감동 휴먼 드라마 연극입니다."
+            },
+            {
+                id: 6,
+                title: "현대무용 <파도의 기억: BUSAN>",
+                genre: "무용",
+                badgeClass: "bg-purple-100 text-purple-700 border-purple-200",
+                cast: "부산시립무용단, 안무가 최지혜",
+                date: "2027.01.30 (토) 18:00",
+                venue: "부산시민회관 대극장",
+                age: "8세 이상 관람가",
+                image: "https://images.unsplash.com/photo-1763747554376-74d21bad7dbd?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+                fallback: "https://placehold.co/800x500/F3E8FF/7C3AED?text=Contemporary+Dance",
+                summary: "역동적인 부산의 항구와 파도의 움직임을 현대무용의 감각적인 신체 언어로 재해석한 화제작입니다."
+            }
+        ];
+
+        // 2. 이전 공연 관람 후기 초기 데이터 (메모리 상태)
+        let reviewsData = [
+            {
+                id: 101,
+                performance: "가을밤 광안리 클래식 산책",
+                author: "수영구 김지현",
+                date: "2026.11.15",
+                rating: 5,
+                cardBg: "bg-sky-50/50 border-sky-100",
+                content: "부산 시민 할인 덕분에 부모님 모시고 R석에서 정말 호강했습니다. 음향도 훌륭하고 연주자분들의 열정이 그대로 느껴져서 눈물이 날 뻔했어요."
+            },
+            {
+                id: 102,
+                performance: "부산시립국악관현악단 정기연주회",
+                author: "동래구 이승훈",
+                date: "2026.11.28",
+                rating: 5,
+                cardBg: "bg-purple-50/50 border-purple-100",
+                content: "아이와 함께 처음 본 국악 공연이었는데 지루할 틈이 전혀 없었습니다. 대연역에서 걸어가기도 편하고 주차 지원도 잘 되어 있어 만족합니다."
+            },
+            {
+                id: 103,
+                performance: "연극 <자갈치 아지매의 꿈>",
+                author: "영도구 박미숙",
+                date: "2026.12.05",
+                rating: 4,
+                cardBg: "bg-rose-50/50 border-rose-100",
+                content: "구수한 부산 사투리 대사에 웃다가 마지막엔 가슴이 찡해졌습니다. 부산 지역 극단 공연이 이렇게 수준 높은 줄 몰랐네요. 다음 공연도 예매했습니다!"
+            }
+        ];
+
+        // 3. 사용자 실시간 예매 내역 (메모리 상태)
+        let myBookings = [];
+
+        // 토스트 알림 함수 (alert 대체)
+        function showToast(message, isError = false) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = isError 
+                ? 'fa-solid fa-circle-exclamation text-rose-400 text-lg' 
+                : 'fa-solid fa-circle-check text-teal-300 text-lg';
+
+            toastBox.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toastBox.classList.add('hidden');
+            }, 3500);
+        }
+
+        // 공연 목록 렌더링
+        function renderPerformances(filterGenre = 'all') {
+            const grid = document.getElementById('performance-grid');
+            const filtered = filterGenre === 'all' 
+                ? performancesData 
+                : performancesData.filter(p => p.genre === filterGenre);
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-sky-100/50 transition-all duration-300 flex flex-col group">
+                    <div class="relative aspect-[16/10] overflow-hidden bg-sky-50">
+                        <img src="${item.image}" 
+                             onerror="this.src='${item.fallback}'"
+                             alt="${item.title}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full border ${item.badgeClass} text-xs font-bold shadow-2xs backdrop-blur-xs">
+                            ${item.genre}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-sky-600 mb-1.5 flex items-center">
+                                <i class="fa-regular fa-calendar mr-1.5"></i>${item.date}
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-black text-slate-800 mb-2 group-hover:text-sky-600 transition-colors">
+                                ${item.title}
+                            </h3>
+                            <p class="text-xs text-slate-500 mb-3 flex items-center">
+                                <i class="fa-solid fa-user-group mr-1.5 text-slate-400"></i>
+                                <span class="truncate">출연: ${item.cast}</span>
+                            </p>
+                            <p class="text-sm text-slate-500 line-clamp-2 mb-4 leading-relaxed">
+                                ${item.summary}
+                            </p>
+                        </div>
+                        
+                        <div class="pt-4 border-t border-slate-100">
+                            <div class="text-xs text-slate-500 mb-3 flex items-center">
+                                <i class="fa-solid fa-location-dot text-rose-400 mr-1.5"></i>${item.venue}
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button onclick="openDetailModal(${item.id})" class="py-2.5 px-3 rounded-2xl border border-slate-200 text-slate-600 font-bold text-xs sm:text-sm hover:bg-slate-50 transition-colors">
+                                    상세정보
+                                </button>
+                                <button onclick="selectPerformanceForBooking('${item.title}')" class="py-2.5 px-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs sm:text-sm transition-colors">
+                                    예매하기
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 예매 폼 셀렉트 옵션 채우기
+        function populateBookingOptions() {
+            const select = document.getElementById('book-performance');
+            select.innerHTML = performancesData.map(p => 
+                `<option value="${p.title}">${p.title} (${p.date} · ${p.venue})</option>`
+            ).join('');
+        }
+
+        // 카드에서 '예매하기' 클릭 시 예매 섹션으로 이동 및 공연 자동 선택
+        function selectPerformanceForBooking(title) {
+            const select = document.getElementById('book-performance');
+            select.value = title;
+            closeDetailModal();
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            showToast(`'${title}' 공연이 선택되었습니다.`);
+        }
+
+        // 상세 모달 열기/닫기
+        function openDetailModal(id) {
+            const item = performancesData.find(p => p.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-img').src = item.image;
+            document.getElementById('modal-img').onerror = function() { this.src = item.fallback; };
+            document.getElementById('modal-genre').textContent = item.genre;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-cast').textContent = item.cast;
+            document.getElementById('modal-date').textContent = item.date;
+            document.getElementById('modal-venue').textContent = item.venue;
+            document.getElementById('modal-age').textContent = item.age;
+            document.getElementById('modal-desc').textContent = item.summary;
+            
+            document.getElementById('modal-book-btn').onclick = () => selectPerformanceForBooking(item.title);
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        // 예매 금액 실시간 계산
+        function updateTotalPrice() {
+            const seatVal = document.getElementById('book-seat').value;
+            const pricePerTicket = parseInt(seatVal.split('|')[1], 10);
+            const count = parseInt(document.getElementById('book-count').value, 10);
+            const isCitizen = document.getElementById('busan-citizen-discount').checked;
+
+            let total = pricePerTicket * count;
+            if (isCitizen) {
+                total = Math.round(total * 0.7);
+            }
+            document.getElementById('total-price').textContent = total.toLocaleString() + '원';
+        }
+
+        // 예매 내역 렌더링
+        function renderMyBookings() {
+            const listEl = document.getElementById('my-bookings-list');
+            const badgeEl = document.getElementById('booking-badge');
+            badgeEl.textContent = `${myBookings.length}건`;
+
+            if (myBookings.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl bg-white/70 border border-white text-slate-500 text-sm">
+                        아직 예매한 공연이 없습니다.<br>왼쪽에서 원하시는 공연을 선택해 예매해 보세요!
+                    </div>`;
+                return;
+            }
+
+            listEl.innerHTML = myBookings.map((b, idx) => `
+                <div class="p-4 rounded-2xl bg-white text-slate-800 shadow-2xs border border-sky-100 relative">
+                    <div class="flex justify-between items-start gap-2 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[11px] font-extrabold">예매번호 #${b.code}</span>
+                        <button onclick="cancelBooking(${idx})" class="text-xs text-slate-400 hover:text-rose-500 font-semibold">취소</button>
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-800 mb-1">${b.performance}</h4>
+                    <p class="text-xs text-slate-500">${b.seat} · ${b.count}매 (${b.name}님)</p>
+                    <div class="mt-2 pt-2 border-t border-dashed border-slate-200 flex justify-between items-center text-xs">
+                        <span class="text-slate-400">${b.discount ? '부산시민 30% 할인적용' : '일반 예매'}</span>
+                        <span class="font-black text-sky-600">${b.totalPrice}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 예매 취소
+        function cancelBooking(index) {
+            myBookings.splice(index, 1);
+            renderMyBookings();
+            showToast('예매가 취소되었습니다.');
+        }
+
+        // 후기 목록 렌더링
+        function renderReviews() {
+            const grid = document.getElementById('reviews-grid');
+            grid.innerHTML = reviewsData.map(rev => {
+                const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+                const cardStyle = rev.cardBg || 'bg-white border-purple-100';
+                return `
+                    <div class="${cardStyle} rounded-3xl p-6 border shadow-2xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-amber-400 text-sm tracking-widest">${stars}</span>
+                                <span class="text-xs text-slate-400">${rev.date}</span>
+                            </div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-white text-purple-700 text-xs font-bold mb-3 shadow-2xs">
+                                ${rev.performance}
+                            </span>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                "${rev.content}"
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200/60 flex items-center space-x-2.5">
+                            <div class="w-8 h-8 rounded-full bg-purple-200 text-purple-800 flex items-center justify-center font-bold text-xs">
+                                ${rev.author.slice(-2, -1) || '시'}
+                            </div>
+                            <span class="text-xs font-bold text-slate-700">${rev.author} 님</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 후기 모달 제어
+        function openReviewModal() {
+            document.getElementById('review-modal').classList.remove('hidden');
+        }
+        function closeReviewModal() {
+            document.getElementById('review-modal').classList.add('hidden');
+        }
+
+        // 주소 복사 기능 (iFrame 호환 execCommand 사용)
+        function copyAddress() {
+            const addr = "부산광역시 남구 유엔평화로 76번길 1 (대연동, 부산문화회관 내)";
+            const tempInput = document.createElement('textarea');
+            tempInput.value = addr;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('공연장 주소가 클립보드에 복사되었습니다.');
+            } catch (e) {
+                showToast('주소 복사에 실패했습니다.', true);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 초기화 및 이벤트 바인딩
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPerformances();
+            populateBookingOptions();
+            renderReviews();
+            updateTotalPrice();
+
+            // 모바일 메뉴 토글
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // 장르 필터 클릭 이벤트
+            document.querySelectorAll('.genre-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.genre-btn').forEach(b => {
+                        b.classList.remove('bg-sky-500', 'text-white', 'font-bold', 'shadow-xs');
+                        b.classList.add('bg-white', 'text-slate-600', 'font-semibold', 'border', 'border-slate-200');
+                    });
+                    e.target.classList.remove('bg-white', 'text-slate-600', 'font-semibold', 'border', 'border-slate-200');
+                    e.target.classList.add('bg-sky-500', 'text-white', 'font-bold', 'shadow-xs');
+                    renderPerformances(e.target.dataset.genre);
+                });
+            });
+
+            // 예매 수량 및 옵션 변경 이벤트
+            document.getElementById('btn-minus').addEventListener('click', () => {
+                const input = document.getElementById('book-count');
+                if (parseInt(input.value) > 1) {
+                    input.value = parseInt(input.value) - 1;
+                    updateTotalPrice();
+                }
+            });
+            document.getElementById('btn-plus').addEventListener('click', () => {
+                const input = document.getElementById('book-count');
+                if (parseInt(input.value) < 10) {
+                    input.value = parseInt(input.value) + 1;
+                    updateTotalPrice();
+                }
+            });
+            document.getElementById('book-seat').addEventListener('change', updateTotalPrice);
+            document.getElementById('busan-citizen-discount').addEventListener('change', updateTotalPrice);
+
+            // 예매 폼 제출
+            document.getElementById('booking-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const performance = document.getElementById('book-performance').value;
+                const seat = document.getElementById('book-seat').value.split('|')[0];
+                const count = document.getElementById('book-count').value;
+                const name = document.getElementById('book-name').value.trim();
+                const discount = document.getElementById('busan-citizen-discount').checked;
+                const totalPrice = document.getElementById('total-price').textContent;
+                const code = 'BS' + Math.floor(1000 + Math.random() * 9000);
+
+                myBookings.unshift({ code, performance, seat, count, name, discount, totalPrice });
+                renderMyBookings();
+                e.target.reset();
+                document.getElementById('book-count').value = 2;
+                document.getElementById('busan-citizen-discount').checked = true;
+                updateTotalPrice();
+                showToast(`${name}님, 공연 예매가 확정되었습니다!`);
+            });
+
+            // 후기 작성 폼 제출
+            document.getElementById('review-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const performance = document.getElementById('rev-perf').value.trim();
+                const author = document.getElementById('rev-author').value.trim();
+                const rating = parseInt(document.getElementById('rev-rating').value, 10);
+                const content = document.getElementById('rev-content').value.trim();
+                const today = new Date().toISOString().slice(0, 10).replace(/-/g, '.');
+
+                reviewsData.unshift({
+                    id: Date.now(),
+                    performance,
+                    author,
+                    date: today,
+                    rating,
+                    cardBg: "bg-teal-50/50 border-teal-100",
+                    content
+                });
+
+                renderReviews();
+                closeReviewModal();
+                e.target.reset();
+                showToast('소중한 관람 후기가 등록되었습니다.');
+            });
+        });
+    </script>
+</body>
+</html>
